@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #050608;
+  --color-foreground: #f1f5f9;
+  
+  --color-aegis-bg-deep: #030406;
+  --color-aegis-bg-panel: #0b0d10;
+  --color-aegis-bg-glass: rgba(11, 13, 16, 0.65);
+  --color-aegis-border: rgba(255, 255, 255, 0.06);
+  --color-aegis-border-glow: rgba(0, 242, 254, 0.2);
+  
+  --color-aegis-cyan: #00f2fe;
+  --color-aegis-cyan-dim: rgba(0, 242, 254, 0.15);
+  --color-aegis-blue: #0072ff;
+  --color-aegis-emerald: #10b981;
+  --color-aegis-amber: #f59e0b;
+  --color-aegis-red: #ef4444;
+  --color-aegis-purple: #8b5cf6;
+  --color-aegis-slate-gray: #475569;
+  
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-border-glow: border-glow 3s ease infinite;
+  --animate-glow-pulse: glow-pulse 2s ease-in-out infinite;
+
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes border-glow {
+    0%, 100% {
+      border-color: rgba(255, 255, 255, 0.06);
+    }
+    50% {
+      border-color: rgba(0, 242, 254, 0.35);
+    }
+  }
+  @keyframes glow-pulse {
+    0%, 100% {
+      opacity: 0.4;
+      filter: drop-shadow(0 0 2px rgba(0, 242, 254, 0.2));
+    }
+    50% {
+      opacity: 1;
+      filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.6));
+    }
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 242, 254, 0.3);
+}
+
+/* Global resets and layouts */
+body {
+  background-color: #050608;
+  color: #e2e8f0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Glassmorphism panel styling helper classes */
+.glass-panel {
+  background: rgba(11, 13, 16, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+.glass-panel-glow {
+  background: rgba(11, 13, 16, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 242, 254, 0.15);
+  box-shadow: 0 4px 30px rgba(0, 242, 254, 0.05);
+}
+
+.glow-text-cyan {
+  text-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+}
+
+.glow-text-red {
+  text-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+}
+
+.glow-text-amber {
+  text-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+}
+
+/* Grid animation effect for landing background */
+.tactical-grid {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center;
+}
+
+.tactical-grid-fine {
+  background-image: 
+    linear-gradient(rgba(0, 242, 254, 0.01) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 242, 254, 0.01) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
