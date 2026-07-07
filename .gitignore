@@ -8,6 +8,7 @@ web_package/
 out/
 build/
 dist/
+next-env.d.ts
 
 # Logs
 npm-debug.log*

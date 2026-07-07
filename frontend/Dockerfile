@@ -1,5 +1,5 @@
 # Stage 1: Dependencies and Build
-FROM node:18-alpine AS builder
+FROM node:20-alpine AS builder
 WORKDIR /app
 
 COPY package*.json ./
@@ -11,7 +11,7 @@ ENV NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
 RUN npm run build
 
 # Stage 2: Production Execution Runner
-FROM node:18-alpine AS runner
+FROM node:20-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV production
